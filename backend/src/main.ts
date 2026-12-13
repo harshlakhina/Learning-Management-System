@@ -3,7 +3,7 @@ import { AppModule } from './app.module.js';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import cors from 'cors';
-import { Logger } from '@nestjs/common';
+import { Logger, ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -23,7 +23,17 @@ async function bootstrap() {
   // Logs incoming HTTP requests (method, URL, status, response time)
   app.use(morgan('combined'));
 
-  await app.listen(process.env.PORT ?? 9000);
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true,
+      whitelist: true,
+    }),
+  );
+
+  app.setGlobalPrefix('api');
+  const port = process.env.PORT ?? 9000;
+  await app.listen(port);
+  logger.log(`Server listening on http://localhost:${port}/api`);
 }
 
 await bootstrap();
