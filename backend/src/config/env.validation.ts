@@ -23,4 +23,16 @@ export const envValidationSchema = Joi.object({
   DB_NAME: Joi.string().required(),
 
   DB_SSL: Joi.boolean().truthy('true').falsy('false').default(false),
+
+  // Google OAuth
+  GOOGLE_CLIENT_ID: Joi.string().required(),
+
+  GOOGLE_CLIENT_SECRET: Joi.string().required(),
+
+  GOOGLE_CALLBACK_URL: Joi.string().uri().required(),
+
+  // JWT Configuration
+  JWT_SECRET: Joi.string().min(32).required(),
+
+  JWT_EXPIRES_IN: Joi.string().default('7d'),
 });
