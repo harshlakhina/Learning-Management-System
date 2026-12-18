@@ -7,6 +7,7 @@ import {
   HttpCode,
   Req,
   Res,
+  UseGuards,
 } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { SignUpDto } from './dto/sign-up.dto.js';
@@ -14,6 +15,8 @@ import { successResponse } from '../common/http/response.utils.js';
 import { LoginDto } from './dto/login.dto.js';
 import type { Request, Response } from 'express';
 import { UserEntity } from '../users/entities/user.entity.js';
+import { GoogleAuthGuard } from './guards/google-auth.guard.js';
+import { ActiveUserGuard } from './guards/active-user.guard.js';
 
 @Controller('auth')
 export class AuthController {
@@ -33,11 +36,13 @@ export class AuthController {
   }
 
   @Get('google')
+  @UseGuards(GoogleAuthGuard)
   googleAuth() {
     return 'Google login Started';
   }
 
   @Get('google/callback')
+  @UseGuards(GoogleAuthGuard)
   async googleCallback(
     @Req() req: Request & { user: UserEntity },
     @Res() res: Response,
@@ -76,12 +81,14 @@ export class AuthController {
   }
 
   @Get('me')
+  @UseGuards(ActiveUserGuard)
   async me(@Req() req: Request & { user: UserEntity }) {
     const user = await this.authService.getCurrentUser(req.user.id);
     return successResponse('User profile retrived successfully', user);
   }
 
   @Post('refresh')
+  @UseGuards(ActiveUserGuard)
   async refresh(@Req() req: Request & { user: UserEntity }) {
     const user = await this.authService.refreshToken(req.user.id);
     return successResponse('Token Refreshed successfully', user);
