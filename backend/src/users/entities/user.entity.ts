@@ -25,9 +25,10 @@ export class UserEntity {
     name: 'password_hash',
     type: 'varchar',
     length: 255,
+    nullable: true,
     select: false,
   })
-  passwordHash: string;
+  passwordHash: string | null;
 
   @Column({
     type: 'enum',

@@ -1,6 +1,10 @@
 import 'dotenv/config';
 import { DataSource } from 'typeorm';
-import { join } from 'path';
+import { dirname, join } from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 export default new DataSource({
   type: 'postgres',

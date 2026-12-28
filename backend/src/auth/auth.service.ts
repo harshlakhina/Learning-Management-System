@@ -121,7 +121,7 @@ export class AuthService {
 
     return {
       user: this.sanitizeUser(user),
-      token: this.generateToken(user),
+      token: await this.generateToken(user),
     };
   }
 

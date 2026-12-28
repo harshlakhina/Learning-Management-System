@@ -55,7 +55,7 @@ export class AuthController {
       );
     }
 
-    const token = await this.authService.refreshToken(req.user.id);
+    const { token } = await this.authService.refreshToken(req.user.id);
 
     const user = req.user;
 
