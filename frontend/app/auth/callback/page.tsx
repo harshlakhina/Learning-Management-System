@@ -2,8 +2,7 @@
 
 import { useAuthStore } from "@/features/auth/authStore";
 import { Loader2 } from "lucide-react";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "next/router";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 import toast from "react-hot-toast";
 
