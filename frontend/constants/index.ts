@@ -1,4 +1,4 @@
-import { Users, BookOpen, Award } from "lucide-react";
+import { Users, BookOpen, Award, Mail, Phone, MapPin } from "lucide-react";
 
 export const NAV_LINKS = [
   { name: "Courses", href: "/courses" },
@@ -35,6 +35,11 @@ export const SECTION_CONTENT = {
     TITLE: "What Our Students Say",
     SUBTITLE:
       "Join thousands of successful learners who have transformed their careers with our courses. Here are some of their stories.",
+    CTA_TITLE: "Ready to Start Your Learning Journey?",
+    CTA_SUBTITLE:
+      "Join millions of learners worldwide and unlock your potential with our world-class courses and expert instructors.",
+    CTA_PRIMARY: "Get Started Today",
+    CTA_SECONDARY: "Browse Courses",
   },
 };
 
@@ -54,6 +59,13 @@ export const HERO_STATS = [
     value: "95%",
     label: "Success Rate",
   },
+];
+
+export const LEARNING_STATS = [
+  { value: "50K+", label: "Active Students", color: "text-blue-600" },
+  { value: "500+", label: "Expert Instructors", color: "text-purple-600" },
+  { value: "10K+", label: "Courses Available", color: "text-green-600" },
+  { value: "4.8/5", label: "Average Rating", color: "text-orange-600" },
 ];
 
 export const TESTIMONIALS = [
@@ -90,4 +102,68 @@ export const TESTIMONIALS = [
     course: "UI/UX Design Masterclass",
     rating: 5,
   },
+  {
+    id: 4,
+    name: "Neha Singh",
+    avatar: "NS",
+    role: "Full Stack Developer",
+    company: "Software Solutions",
+    content:
+      "LearnHub helped me build a strong foundation in web development. The hands-on projects and structured learning approach gave me the confidence to build real-world applications.",
+    course: "Full Stack Web Development",
+    rating: 5,
+  },
+  {
+    id: 5,
+    name: "Arjun Mehta",
+    avatar: "AM",
+    role: "Backend Developer",
+    company: "IT Solutions",
+    content:
+      "I always struggled to understand backend development, but LearnHub made it simple. The practical lessons helped me improve my skills and confidently work on backend projects.",
+    course: "Backend Development with Node.js",
+    rating: 5,
+  },
+];
+
+
+export const FOOTER_LINKS = {
+  platform: [
+    { label: "About Us", href: "/about" },
+    { label: "How It Works", href: "/how-it-works" },
+    { label: "Careers", href: "/careers" },
+  ],
+  resources: [
+    { label: "Contact", href: "/contact" },
+    { label: "Blog", href: "/blog" },
+    { label: "Support", href: "/support" },
+  ],
+  legal: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms of Service", href: "/terms" },
+  ],
+};
+
+export const FOOTER_CONTACT = [
+  {
+    icon: Mail,
+    label: "hello@learnhub.com",
+    href: "mailto:hello@learnhub.com",
+  },
+  {
+    icon: Phone,
+    label: "+1 (555) 123-4567",
+    href: "tel:+15551234567",
+  },
+  {
+    icon: MapPin,
+    label: "San Francisco, CA",
+    href: undefined,
+  },
+];
+
+export const SOCIAL_LINKS = [
+  { icon: "", label: "Facebook", href: "#" },
+  { icon: "", label: "Twitter", href: "#" },
+  { icon: "", label: "Instagram", href: "#" },
 ];

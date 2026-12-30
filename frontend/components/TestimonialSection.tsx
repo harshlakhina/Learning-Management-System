@@ -1,4 +1,9 @@
-import { SECTION_CONTENT, TESTIMONIALS } from "@/constants";
+import {
+  HERO_STATS,
+  LEARNING_STATS,
+  SECTION_CONTENT,
+  TESTIMONIALS,
+} from "@/constants";
 import {
   Carousel,
   CarouselContent,
@@ -9,6 +14,8 @@ import {
 import { Card, CardContent, CardHeader } from "./ui/card";
 import { Quote, Star } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Button } from "./ui/button";
+import Link from "next/link";
 
 const TestimonialsSection = () => {
   return (
@@ -99,6 +106,50 @@ const TestimonialsSection = () => {
             <CarouselPrevious className="hidden md:flex" />
             <CarouselNext className="hidden md:flex" />
           </Carousel>
+        </div>
+
+        <Card className="mt-8 border border-gray-100 shadow-sm">
+          <CardContent className="p-8">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+              {LEARNING_STATS.map((stat) => (
+                <div key={stat.label}>
+                  <div className={`text-3xl font-bold mb-2 ${stat.color}`}>
+                    {stat.value}
+                  </div>
+
+                  <div className="text-gray-600">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="text-center mt-16">
+          <h3 className="text-2xl font-bold text-gray-900 mb-4">
+            {SECTION_CONTENT.TESTIMONIALS.CTA_TITLE}
+          </h3>
+
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            {SECTION_CONTENT.TESTIMONIALS.CTA_SUBTITLE}
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button
+              size="lg"
+              asChild
+              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              <Link href="/signup">
+                {SECTION_CONTENT.TESTIMONIALS.CTA_PRIMARY}
+              </Link>
+            </Button>
+
+            <Button variant="outline" size="lg" asChild>
+              <Link href="/courses">
+                {SECTION_CONTENT.TESTIMONIALS.CTA_SECONDARY}
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
